@@ -20,6 +20,7 @@
 /exports/
 /data/
 /node_modules/
+/download.zip
 
 #utils
 .codegraph
