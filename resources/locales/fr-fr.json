@@ -78,6 +78,11 @@
     "sidebar_backup": "Sauvegarde & Restauration",
     "sidebar_filter": "Filtrer",
 
+    "admin_theme_group": "Thème de l'administration",
+    "admin_theme_auto": "Auto (selon le système)",
+    "admin_theme_light": "Clair",
+    "admin_theme_dark": "Sombre",
+
     "backup_title": "Sauvegarde & Restauration",
     "backup_description": "Archive la base de données et la configuration du site au format ZIP dans le répertoire data, ou restaure depuis une sauvegarde existante / un ZIP importé. Avant chaque restauration, un point de restauration est créé automatiquement et affiché dans la liste pour permettre un retour arrière. Les anciennes sauvegardes ne sont pas supprimées automatiquement — supprimez-les manuellement si nécessaire.",
     "backup_create": "Créer une sauvegarde",

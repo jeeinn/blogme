@@ -78,6 +78,11 @@
     "sidebar_backup": "備份與還原",
     "sidebar_filter": "篩選條件",
 
+    "admin_theme_group": "後台主題",
+    "admin_theme_auto": "自動（跟隨系統）",
+    "admin_theme_light": "淺色",
+    "admin_theme_dark": "深色",
+
     "backup_title": "備份與還原",
     "backup_description": "將資料庫與站台設定打包為 ZIP 備份存放於 data 目錄，也可從現有備份或匯入的 ZIP 還原。每次還原前系統會自動建立還原點並在清單顯示，可隨時回退。系統不會自動刪除舊備份，不需要時可手動刪除。",
     "backup_create": "立即建立備份",
