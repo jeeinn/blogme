@@ -44,6 +44,9 @@
                     <a href="{=$ctx->URL->RelativeRoot}admin/appearances" class="item {if eq($ctx->URL->PageType, 'appearances')}is-active{/if}">
                         <span class="ts-icon is-palette-icon"></span>{=tr('sidebar_appearances')}
                     </a>
+                    <a href="{=$ctx->URL->RelativeRoot}admin/backup" class="item {if eq($ctx->URL->PageType, 'backup')}is-active{/if}">
+                        <span class="ts-icon is-download-icon"></span>{=tr('sidebar_backup')}
+                    </a>
                 </div>
                 <div class="ts-content has-top-spaced-auto">
                     <form action="{=$ctx->URL->RelativeRoot}admin/logout" method="POST">

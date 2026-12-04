@@ -1,0 +1,69 @@
+{layout 'admin_base.html'}
+{block content}
+<div id="content-container" class="ts-container has-vertically-padded-large has-bottom-padded-huge">
+    {if $ctx->Message}
+    <div class="ts-notice has-bottom-spaced-large">
+        <div class="title">{=tr('notice_title')}</div>
+        <div class="content">{=$ctx->Message}</div>
+    </div>
+    {/if}
+
+    <div class="ts-header">{=tr('backup_title')}</div>
+    <div class="ts-text is-description has-top-spaced-small">
+        {=tr('backup_description')}
+    </div>
+
+    <form method="POST">
+        <input type="hidden" name="_csrf" value="{=$ctx->CSRF}" />
+        <div class="ts-box has-top-spaced">
+            <div class="ts-content is-dense is-secondary is-end-aligned">
+                <button type="submit" class="ts-button is-start-icon">
+                    <span class="ts-icon is-download-icon"></span>
+                    {=tr('backup_create')}
+                </button>
+            </div>
+        </div>
+    </form>
+
+    <div class="ts-header has-top-spaced-big">
+        {=tr('backup_list')} {if $ctx->Backups}
+        <span class="ts-badge is-start-spaced is-small">{=len($ctx->Backups)}</span>
+        {/if}
+    </div>
+
+    {if bool_not($ctx->Backups)}
+    <div class="ts-content is-tertiary is-vertically-very-padded has-top-spaced">
+        <div class="ts-text is-center-aligned is-secondary">{=tr('backup_notfound')}</div>
+    </div>
+    {else}
+    <div class="ts-box has-top-spaced">
+        <div class="ts-content is-vertically-padded">
+            {foreach $ctx->Backups as $backup}
+            <div class="ts-control">
+                <div class="content is-fluid">
+                    <div class="ts-text is-heavy">{=$backup->Filename}</div>
+                    <div class="ts-text is-description has-top-spaced-small">
+                        {=trf('backup_meta', $backup->SizeLabel, unix2date($backup->CreatedAt))}
+                    </div>
+                </div>
+                <div class="content is-end-aligned">
+                    <div class="ts-wrap is-end-aligned">
+                        <a href="{=$ctx->URL->RelativeRoot}admin/backup/download/{=$backup->Filename}" class="ts-button is-compact">
+                            {=tr('backup_download')}
+                        </a>
+                        <form method="POST" action="{=$ctx->URL->RelativeRoot}admin/backup/delete" onsubmit="return confirm(`{=tr('alert_deletebackup')}`)">
+                            <input type="hidden" name="_csrf" value="{=$ctx->CSRF}" />
+                            <input type="hidden" name="filename" value="{=$backup->Filename}" />
+                            <button type="submit" class="ts-button is-compact">
+                                {=tr('backup_delete')}
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            {/foreach}
+        </div>
+    </div>
+    {/if}
+</div>
+{/block}

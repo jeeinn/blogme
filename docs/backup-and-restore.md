@@ -61,4 +61,14 @@ Compress-Archive -Path db.sqlite,config.json,public\uploads,public\themes -Desti
 ## 6. 目录说明
 
 - 当前版本仅使用 `public/uploads` 与 `public/themes` 作为运行期内容目录。
-- 备份与恢复时不再涉及 `data/` 历史目录。
+
+## 7. 后台「备份与导出」
+
+后台管理的「系统」分组中提供「备份与导出」页面（`后台 → 系统 → 备份与导出`），可直接对网站数据进行打包备份：
+
+- **备份内容**：`db.sqlite`（通过 `VACUUM INTO` 生成一致性快照）与 `config.json`，打包为 ZIP。
+- **存储位置**：项目根目录的 `data/`，文件名格式为 `db_backup_{YYYYMMDDHHIISS}.zip`。
+- **管理操作**：列出已有备份、按条目下载 ZIP、手动删除指定备份。当前为纯手动备份（无自动备份任务），因此**不做自动清理**——备份会持续占用磁盘空间，不需要时请手动删除。
+- **安全**：创建与删除需登录且校验 CSRF；下载需登录；下载与删除均对文件名做白名单正则与目录穿越校验。`data/` 不通过静态路由对外暴露，已加入 `.gitignore`。
+
+> 说明：`data/` 在本功能中作为**备份输出目录**重新启用，与第 1 节「最小可用备份集」的手动备份互不冲突。若要完整恢复站点，仍建议同时保留 `public/uploads` 与 `public/themes`。

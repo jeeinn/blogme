@@ -3,6 +3,7 @@
 .codeartsdoer
 .kiro
 .claude
+.workbuddy
 
 # project
 *.log
@@ -17,6 +18,7 @@
 /storage/cache/
 /public/uploads/**
 /exports/
+/data/
 /node_modules/
 
 #utils

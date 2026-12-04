@@ -345,6 +345,59 @@ final class AdminController extends BaseController
         \Blogme\Core\redirect('/admin/appearances');
     }
 
+    public function backupView(array $vars, string $routePattern): void
+    {
+        $this->guard();
+        $backups = array_map(static function (array $backup): array {
+            $backup['SizeLabel'] = self::formatBytes((int) $backup['Size']);
+            return $backup;
+        }, $this->app->backups()->list());
+
+        echo $this->app->view()->renderAdmin('admin_backup', [
+            ...$this->baseData($routePattern),
+            'Backups' => $backups,
+        ]);
+    }
+
+    public function backupCreate(array $vars, string $routePattern): void
+    {
+        $this->guard(true);
+        $this->app->backups()->create();
+        $this->setMessage('notice_backup_created');
+        \Blogme\Core\redirect('/admin/backup');
+    }
+
+    public function backupDownload(array $vars, string $routePattern): void
+    {
+        $this->guard();
+        $filename = (string) ($vars['filename'] ?? '');
+        $path = $this->app->backups()->resolveDownloadPath($filename);
+        if ($path === null) {
+            throw new HttpException(404, 'Backup not found');
+        }
+
+        while (ob_get_level() > 0) {
+            ob_end_clean();
+        }
+        header('Content-Type: application/zip');
+        header('Content-Disposition: attachment; filename="' . $filename . '"');
+        header('Content-Length: ' . (string) filesize($path));
+        header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
+        readfile($path);
+        exit;
+    }
+
+    public function backupDelete(array $vars, string $routePattern): void
+    {
+        $this->guard(true);
+        $filename = trim((string) $this->request()->post('filename', ''));
+        if (!$this->app->backups()->delete($filename)) {
+            throw new HttpException(404, 'Backup not found');
+        }
+        $this->setMessage('notice_backup_deleted');
+        \Blogme\Core\redirect('/admin/backup');
+    }
+
     public function postsView(array $vars, string $routePattern): void
     {
         $this->guard();
@@ -662,6 +715,17 @@ final class AdminController extends BaseController
         $this->setMessage('notice_photo_deleted');
         $query = $this->request()->rawQueryString();
         \Blogme\Core\redirect('/admin/photos' . ($query !== '' ? ('?' . $query) : ''));
+    }
+
+    private static function formatBytes(int $bytes): string
+    {
+        if ($bytes < 1024) {
+            return $bytes . ' B';
+        }
+        if ($bytes < 1024 * 1024) {
+            return round($bytes / 1024, 1) . ' KB';
+        }
+        return round($bytes / (1024 * 1024), 1) . ' MB';
     }
 
     private function guard(bool $csrf = false): void

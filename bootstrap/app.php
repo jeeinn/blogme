@@ -16,6 +16,7 @@ use Blogme\Repositories\PostRepository;
 use Blogme\Repositories\TagRepository;
 use Blogme\Repositories\UserRepository;
 use Blogme\Services\AppSetupService;
+use Blogme\Services\BackupService;
 use Blogme\Services\LocaleService;
 use Blogme\Services\MediaService;
 use Blogme\Services\PostDateService;
@@ -39,6 +40,7 @@ function bootstrap_app(): App
     $container->set(LocaleService::class, static fn (Container $c): LocaleService => new LocaleService($root . '/resources/locales', $root . '/public/themes'));
     $container->set(GoTemplateEngine::class, static fn (Container $c): GoTemplateEngine => new GoTemplateEngine($root, $c->get(LocaleService::class)));
     $container->set(RateLimiter::class, static fn (Container $c): RateLimiter => new RateLimiter($root . '/storage/rate_limit'));
+    $container->set(BackupService::class, static fn (Container $c): BackupService => new BackupService($root, $c->get(Database::class)));
     $container->set(Router::class, static fn (Container $c): Router => new Router());
     $container->set(MediaService::class, static fn (Container $c): MediaService => new MediaService($root));
     $container->set(PostDateService::class, static fn (Container $c): PostDateService => new PostDateService());
@@ -52,6 +54,7 @@ function bootstrap_app(): App
         $c->get(LocaleService::class),
         $c->get(RateLimiter::class),
         $c->get(Database::class),
+        $c->get(BackupService::class),
         $c->get(UserRepository::class),
         $c->get(TagRepository::class),
         $c->get(NavigationRepository::class),

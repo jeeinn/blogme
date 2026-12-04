@@ -25,6 +25,7 @@ final class AppData
         '/admin/navigations' => 'navigation',
         '/admin/settings' => 'settings',
         '/admin/appearances' => 'appearances',
+        '/admin/backup' => 'backup',
     ];
 
     public const RELATIVE_ROOTS = [
@@ -35,6 +36,7 @@ final class AppData
         '/admin/tags' => '../../',
         '/admin/settings' => '../../',
         '/admin/appearances' => '../../',
+        '/admin/backup' => '../../',
         '/admin/posts' => '../../',
         '/admin/photos' => '../../',
         '/tag/{tag}' => '../../',

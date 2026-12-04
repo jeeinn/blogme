@@ -12,6 +12,7 @@ use Blogme\Repositories\NavigationRepository;
 use Blogme\Repositories\PostRepository;
 use Blogme\Repositories\TagRepository;
 use Blogme\Repositories\UserRepository;
+use Blogme\Services\BackupService;
 use Blogme\Services\ConfigService;
 use Blogme\Services\LocaleService;
 use Blogme\Services\MediaService;
@@ -34,6 +35,7 @@ final class App
         private readonly LocaleService        $locale,
         private readonly RateLimiter          $rateLimiter,
         private readonly Database             $db,
+        private readonly BackupService        $backups,
         private readonly UserRepository       $users,
         private readonly TagRepository        $tags,
         private readonly NavigationRepository $navigations,
@@ -130,6 +132,11 @@ final class App
     public function db(): Database
     {
         return $this->db;
+    }
+
+    public function backups(): BackupService
+    {
+        return $this->backups;
     }
 
     public function media(): MediaService
@@ -246,6 +253,11 @@ final class App
         $this->router->get('/admin/appearances', fn(array $vars, string $pattern): mixed => $admin->appearancesView($vars, $pattern), 'admin.appearances.view');
         $this->router->post('/admin/appearances', fn(array $vars, string $pattern): mixed => $admin->appearancesEdit($vars, $pattern), 'admin.appearances.edit');
         $this->router->post('/admin/appearances/injected', fn(array $vars, string $pattern): mixed => $admin->appearancesInjectedEdit($vars, $pattern), 'admin.appearances.injected');
+
+        $this->router->get('/admin/backup', fn(array $vars, string $pattern): mixed => $admin->backupView($vars, $pattern), 'admin.backup.view');
+        $this->router->post('/admin/backup', fn(array $vars, string $pattern): mixed => $admin->backupCreate($vars, $pattern), 'admin.backup.create');
+        $this->router->get('/admin/backup/download/{filename}', fn(array $vars, string $pattern): mixed => $admin->backupDownload($vars, $pattern), 'admin.backup.download');
+        $this->router->post('/admin/backup/delete', fn(array $vars, string $pattern): mixed => $admin->backupDelete($vars, $pattern), 'admin.backup.delete');
 
         $this->router->get('/admin/post/create', fn(array $vars, string $pattern): mixed => $admin->postCreateView($vars, $pattern), 'admin.post.create.view');
         $this->router->post('/admin/post/create', fn(array $vars, string $pattern): mixed => $admin->postCreate($vars, $pattern), 'admin.post.create');
