@@ -142,3 +142,10 @@ php -S 127.0.0.1:8080 -t public dev-router.php
 
 - [DEPLOYMENT.md](./DEPLOYMENT.md)
 - [docs/backup-and-restore.md](./docs/backup-and-restore.md)
+
+### 使用 Release 包部署
+
+1. 从 GitHub Releases 下载 `blogme-vX.Y.Z.zip` 与同名 `.sha256`，先校验：`sha256sum -c blogme-vX.Y.Z.zip.sha256`。
+2. 备份现有 `config.json`、`db.sqlite` 及 `public/uploads/`、`public/themes/`、`storage/`。
+3. 解压后覆盖代码目录，**保留**上述运行期文件；Web root 指向 `public/`。
+4. 清理模板缓存 `storage/cache/latte/`，冒烟访问首页与 `/login`。
