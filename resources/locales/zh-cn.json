@@ -78,6 +78,11 @@
     "sidebar_backup": "备份与恢复",
     "sidebar_filter": "筛选条件",
 
+    "admin_theme_group": "后台主题",
+    "admin_theme_auto": "自动（跟随系统）",
+    "admin_theme_light": "浅色",
+    "admin_theme_dark": "深色",
+
     "backup_title": "备份与恢复",
     "backup_description": "将数据库与站点配置打包为 ZIP 备份存放于 data 目录，也可从已有备份或导入的 ZIP 恢复。每次恢复前系统会自动创建回滚点并在列表显示，可随时回退。系统不会自动删除旧备份，不需要时可手动删除。",
     "backup_create": "立即创建备份",

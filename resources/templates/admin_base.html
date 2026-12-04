@@ -3,8 +3,21 @@
     <head>
         <meta charset="UTF-8" />
         <title>{=trf('title_admin', $ctx->Config->Name)}</title>
+        <script>
+            (function () {
+                try {
+                    var mode = localStorage.getItem('blogme.admin.colorScheme') || 'auto';
+                    if (['auto', 'light', 'dark'].indexOf(mode) === -1) { mode = 'auto'; }
+                    var dark = mode === 'dark' || (mode === 'auto' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+                    document.documentElement.classList.add(dark ? 'is-dark' : 'is-light');
+                } catch (e) {
+                    document.documentElement.classList.add('is-light');
+                }
+            })();
+        </script>
         <link rel="stylesheet" href="{=$ctx->URL->RelativeRoot}admin/assets/tocas.min.css" />
         <script src="{=$ctx->URL->RelativeRoot}admin/assets/tocas.min.js" defer></script>
+        <script src="{=$ctx->URL->RelativeRoot}admin/assets/theme-toggle.js" defer></script>
         <link rel="stylesheet" href="{=$ctx->URL->RelativeRoot}admin/assets/style.css" />
         <link rel="icon" type="image/png" href="{=$ctx->URL->RelativeRoot}themes/{=(string) ($ctx->Config->Theme ?? 'default')}/assets/favicon.png">
     </head>
@@ -14,10 +27,17 @@
                 <div class="ts-content is-horizontally-padded">
                     <a href="{=$ctx->URL->RelativeRoot}" target="_blank" class="ts-header is-big is-heavy">{=$ctx->Config->Name}</a>
                     <div class="ts-text is-description is-heavy has-top-spaced-small">{=trf('sidebar_currentrole', $ctx->Self->Nickname)}</div>
-                    <a href="{=$ctx->URL->RelativeRoot}admin/post/create" class="ts-button is-start-icon is-outlined has-top-spaced">
-                        <span class="ts-icon is-square-plus-icon"></span>
-                        {=tr('button_createpost')}
-                    </a>
+                    <div class="ts-wrap has-top-spaced">
+                        <a href="{=$ctx->URL->RelativeRoot}admin/post/create" class="ts-button is-start-icon is-outlined">
+                            <span class="ts-icon is-square-plus-icon"></span>
+                            {=tr('button_createpost')}
+                        </a>
+                        <div class="ts-wrap theme-switch" role="group" aria-label="{=tr('admin_theme_group')}">
+                            <button type="button" class="ts-button is-circular is-icon is-small" data-scheme="auto" title="{=tr('admin_theme_auto')}" aria-pressed="false"><span class="ts-icon is-desktop-icon"></span></button>
+                            <button type="button" class="ts-button is-circular is-icon is-small" data-scheme="light" title="{=tr('admin_theme_light')}" aria-pressed="false"><span class="ts-icon is-sun-icon"></span></button>
+                            <button type="button" class="ts-button is-circular is-icon is-small" data-scheme="dark" title="{=tr('admin_theme_dark')}" aria-pressed="false"><span class="ts-icon is-moon-icon"></span></button>
+                        </div>
+                    </div>
                 </div>
                 <div class="ts-app-sidebar">
                     <div class="header">{=tr('sidebar_account')}</div>

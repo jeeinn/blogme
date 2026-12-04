@@ -78,6 +78,11 @@
     "sidebar_backup": "Backup & Restore",
     "sidebar_filter": "Filter",
 
+    "admin_theme_group": "Admin theme",
+    "admin_theme_auto": "Auto (follow system)",
+    "admin_theme_light": "Light",
+    "admin_theme_dark": "Dark",
+
     "backup_title": "Backup & Restore",
     "backup_description": "Back up the database and site configuration as a ZIP archive in the data directory, or restore from an existing backup / imported ZIP. Before each restore a restore point is created automatically and shown in the list for rollback. Old archives are not removed automatically — delete them manually when no longer needed.",
     "backup_create": "Create Backup Now",
