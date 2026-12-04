@@ -2,6 +2,7 @@
 .idea
 .codeartsdoer
 .kiro
+.claude
 
 # project
 *.log
@@ -17,6 +18,9 @@
 /public/uploads/**
 /exports/
 /node_modules/
+
+#utils
+.codegraph
 
 # Keep upload directory tracked for .gitkeep only
 !/public/uploads/
