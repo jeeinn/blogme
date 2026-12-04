@@ -1,6 +1,8 @@
 {
     "button_createpost": "發表新文章",
     "button_savechanges": "儲存變更",
+    "button_saveappearances": "儲存外觀設定",
+    "button_saveinjected": "儲存注入程式碼",
     "button_create": "建立",
     "button_upload": "上傳",
     "button_edit": "編輯",

@@ -1,6 +1,8 @@
 {
     "button_createpost": "Créer un article",
     "button_savechanges": "Enregistrer les modifications",
+    "button_saveappearances": "Enregistrer les paramètres d'apparence",
+    "button_saveinjected": "Enregistrer le code injecté",
     "button_create": "Créer",
     "button_upload": "Téléverser",
     "button_edit": "Modifier",

@@ -1,6 +1,8 @@
 {
     "button_createpost": "发表新文章",
     "button_savechanges": "保存更改",
+    "button_saveappearances": "保存外观设置",
+    "button_saveinjected": "保存注入代码",
     "button_create": "创建",
     "button_upload": "上传",
     "button_edit": "编辑",

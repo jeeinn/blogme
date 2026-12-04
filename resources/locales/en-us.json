@@ -1,6 +1,8 @@
 {
     "button_createpost": "Create Post",
     "button_savechanges": "Save Changes",
+    "button_saveappearances": "Save Appearance Settings",
+    "button_saveinjected": "Save Injected Code",
     "button_create": "Create",
     "button_upload": "Upload",
     "button_edit": "Edit",
