@@ -11,16 +11,39 @@ final class Database
 {
     private PDO $pdo;
 
-    public function __construct(string $path)
+    public function __construct(private readonly string $path)
     {
-        $this->pdo = new PDO('sqlite:' . $path);
-        $this->pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-        $this->pdo->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
+        $this->connect();
     }
 
     public function pdo(): PDO
     {
         return $this->pdo;
+    }
+
+    /**
+     * 关闭当前 PDO 连接，释放对 db.sqlite 文件的持有。
+     * 恢复流程中用它在原子替换数据库文件前断开连接，避免进程继续向旧 inode 写入。
+     */
+    public function close(): void
+    {
+        unset($this->pdo);
+    }
+
+    /**
+     * 基于构造时的路径重新建立 PDO 连接。
+     * 与 close() 配对使用：文件替换完成后重连，确保后续读写落到新文件。
+     */
+    public function reconnect(): void
+    {
+        $this->connect();
+    }
+
+    private function connect(): void
+    {
+        $this->pdo = new PDO('sqlite:' . $this->path);
+        $this->pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+        $this->pdo->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
     }
 
     public function migrate(): void

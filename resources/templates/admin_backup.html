@@ -25,6 +25,26 @@
         </div>
     </form>
 
+    <div class="ts-header has-top-spaced-big">{=tr('backup_import_title')}</div>
+    <div class="ts-text is-description has-top-spaced-small">{=tr('backup_import_desc')}</div>
+    <form method="POST" action="{=$ctx->URL->RelativeRoot}admin/backup/import" enctype="multipart/form-data" onsubmit="return confirm(`{=tr('alert_restorebackup')}`)">
+        <input type="hidden" name="_csrf" value="{=$ctx->CSRF}" />
+        <div class="ts-box has-top-spaced">
+            <div class="ts-content is-dense is-secondary">
+                <div class="ts-control">
+                    <div class="content is-fluid">
+                        <input type="file" name="archive" accept=".zip,application/zip" required />
+                    </div>
+                    <div class="content is-end-aligned">
+                        <button type="submit" class="ts-button">
+                            {=tr('backup_import_submit')}
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+
     <div class="ts-header has-top-spaced-big">
         {=tr('backup_list')} {if $ctx->Backups}
         <span class="ts-badge is-start-spaced is-small">{=len($ctx->Backups)}</span>
@@ -41,7 +61,12 @@
             {foreach $ctx->Backups as $backup}
             <div class="ts-control">
                 <div class="content is-fluid">
-                    <div class="ts-text is-heavy">{=$backup->Filename}</div>
+                    <div class="ts-text is-heavy">
+                        {=$backup->Filename}
+                        {if eq($backup->Kind, 'restorepoint')}
+                        <span class="ts-badge is-small is-start-spaced">{=tr('backup_restorepoint_badge')}</span>
+                        {/if}
+                    </div>
                     <div class="ts-text is-description has-top-spaced-small">
                         {=trf('backup_meta', $backup->SizeLabel, unix2date($backup->CreatedAt))}
                     </div>
@@ -51,7 +76,18 @@
                         <a href="{=$ctx->URL->RelativeRoot}admin/backup/download/{=$backup->Filename}" class="ts-button is-compact">
                             {=tr('backup_download')}
                         </a>
+                        <form method="POST" action="{=$ctx->URL->RelativeRoot}admin/backup/restore" onsubmit="return confirm(`{=tr('alert_restorebackup')}`)">
+                            <input type="hidden" name="_csrf" value="{=$ctx->CSRF}" />
+                            <input type="hidden" name="filename" value="{=$backup->Filename}" />
+                            <button type="submit" class="ts-button is-compact">
+                                {=tr('backup_restore')}
+                            </button>
+                        </form>
+                        {if eq($backup->Kind, 'restorepoint')}
+                        <form method="POST" action="{=$ctx->URL->RelativeRoot}admin/backup/delete" onsubmit="return confirm(`{=tr('alert_deleterestorepoint')}`)">
+                        {else}
                         <form method="POST" action="{=$ctx->URL->RelativeRoot}admin/backup/delete" onsubmit="return confirm(`{=tr('alert_deletebackup')}`)">
+                        {/if}
                             <input type="hidden" name="_csrf" value="{=$ctx->CSRF}" />
                             <input type="hidden" name="filename" value="{=$backup->Filename}" />
                             <button type="submit" class="ts-button is-compact">

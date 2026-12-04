@@ -359,6 +359,48 @@ final class AdminController extends BaseController
         ]);
     }
 
+    public function backupRestore(array $vars, string $routePattern): void
+    {
+        $this->guard(true);
+        $filename = trim((string) $this->request()->post('filename', ''));
+        try {
+            $this->app->backups()->restoreFromBackup($filename);
+        } catch (\RuntimeException) {
+            throw new HttpException(400, 'Invalid or unreadable backup');
+        }
+        $this->finishRestore();
+    }
+
+    public function backupImport(array $vars, string $routePattern): void
+    {
+        $this->guard(true);
+        $file = $this->request()->file('archive');
+        if (!is_array($file)) {
+            throw new HttpException(400, 'No archive uploaded');
+        }
+        try {
+            $this->app->backups()->importUpload($file);
+        } catch (\RuntimeException $e) {
+            $this->setMessage('backup_import_invalid');
+            \Blogme\Core\redirect('/admin/backup');
+            return;
+        }
+        $this->finishRestore();
+    }
+
+    /**
+     * 恢复成功后的统一收尾：设置提示、清除登录态、轮换会话、跳转登录页。
+     * 恢复会覆盖 users 表，原 user_id 可能失效或命中他人账号（幽灵登录越权），
+     * 因此必须强制登出并要求重新登录。
+     */
+    private function finishRestore(): void
+    {
+        $this->setMessage('notice_backup_restored');
+        $this->app->session()->remove('user_id');
+        $this->app->session()->regenerate();
+        \Blogme\Core\redirect('/login');
+    }
+
     public function backupCreate(array $vars, string $routePattern): void
     {
         $this->guard(true);

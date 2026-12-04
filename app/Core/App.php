@@ -258,6 +258,8 @@ final class App
         $this->router->post('/admin/backup', fn(array $vars, string $pattern): mixed => $admin->backupCreate($vars, $pattern), 'admin.backup.create');
         $this->router->get('/admin/backup/download/{filename}', fn(array $vars, string $pattern): mixed => $admin->backupDownload($vars, $pattern), 'admin.backup.download');
         $this->router->post('/admin/backup/delete', fn(array $vars, string $pattern): mixed => $admin->backupDelete($vars, $pattern), 'admin.backup.delete');
+        $this->router->post('/admin/backup/restore', fn(array $vars, string $pattern): mixed => $admin->backupRestore($vars, $pattern), 'admin.backup.restore');
+        $this->router->post('/admin/backup/import', fn(array $vars, string $pattern): mixed => $admin->backupImport($vars, $pattern), 'admin.backup.import');
 
         $this->router->get('/admin/post/create', fn(array $vars, string $pattern): mixed => $admin->postCreateView($vars, $pattern), 'admin.post.create.view');
         $this->router->post('/admin/post/create', fn(array $vars, string $pattern): mixed => $admin->postCreate($vars, $pattern), 'admin.post.create');
