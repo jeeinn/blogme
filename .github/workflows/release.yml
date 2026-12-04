@@ -65,6 +65,7 @@ jobs:
             blogme-${{ github.ref_name }}.zip
             blogme-${{ github.ref_name }}.zip.sha256
           overwrite_files: true
+          update_existing: true
           fail_on_unmatched_files: true
           prerelease: ${{ contains(github.ref_name, '-') }}
           generate_release_notes: true
