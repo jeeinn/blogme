@@ -53,6 +53,6 @@
 ## Release & Versioning
 - Application version is a single hardcoded string in `app/Controllers/AdminController.php` (`'Version' => 'x.y.z-php'`); bump this one place when releasing.
 - `CHANGELOG.md` follows Keep a Changelog + Semantic Versioning and records changes from v0.7.1 onward (no retroactive versions).
-- Push a `v*` annotated tag to let CI create the GitHub Release with `zip` + `sha256` assets automatically; do not create the Release manually — the workflow uses `update_existing: true` and manual creation races with it.
+- Push a `v*` annotated tag to let CI create the GitHub Release with `zip` + `sha256` assets automatically; do not create the Release manually — `softprops/action-gh-release@v2` updates an existing Release for the same tag by default (with `overwrite_files: true` replacing assets), so manual creation would race with it. The removed `update_existing` input is not supported by v2 and must not be re-added.
 - Release archives intentionally exclude runtime data (`config.json`, `db.sqlite`, `data/`, uploads, themes); deploy by overlaying code while preserving those paths.
 - Backend admin assets are committed compiled files; no Node.js is required on the server. Anyone updating editor/Mermaid assets must rebuild locally and keep the whole asset directory in sync.
