@@ -38,6 +38,48 @@ final class GoTemplateEngineTest extends TestCase
         self::assertStringContainsString('name="password"', $wizard);
     }
 
+    public function testLoginPageInlinesThemeInitBeforeStylesheet(): void
+    {
+        $login = $this->view->renderPage('login', $this->baseData());
+
+        self::assertStringContainsString('<html class="is-secondary">', $login);
+        self::assertStringContainsString("localStorage.getItem('blogme.admin.colorScheme')", $login);
+        self::assertStringContainsString('prefers-color-scheme: dark', $login);
+        self::assertStringContainsString("root.classList.add(dark ? 'is-dark' : 'is-light')", $login);
+        self::assertStringContainsString("root.classList.remove('is-dark', 'is-light')", $login);
+
+        $scriptPos = strpos($login, "localStorage.getItem('blogme.admin.colorScheme')");
+        $stylePos = strpos($login, 'admin/assets/tocas.min.css');
+        self::assertNotFalse($scriptPos);
+        self::assertNotFalse($stylePos);
+        self::assertLessThan($stylePos, $scriptPos, 'theme init script must run before stylesheet to avoid FOUC');
+
+        self::assertStringNotContainsString('data-scheme', $login);
+        self::assertStringNotContainsString('theme-toggle.js', $login);
+    }
+
+    public function testWizardPageInlinesThemeInitBeforeStylesheet(): void
+    {
+        $wizard = $this->view->renderPage('wizard', array_replace($this->baseData(), [
+            'Locales' => ['English' => 'en-us'],
+            'DefaultLocale' => 'en-us',
+        ]));
+
+        self::assertStringContainsString("localStorage.getItem('blogme.admin.colorScheme')", $wizard);
+        self::assertStringContainsString('prefers-color-scheme: dark', $wizard);
+        self::assertStringContainsString("root.classList.add(dark ? 'is-dark' : 'is-light')", $wizard);
+        self::assertStringContainsString("root.classList.remove('is-dark', 'is-light')", $wizard);
+
+        $scriptPos = strpos($wizard, "localStorage.getItem('blogme.admin.colorScheme')");
+        $stylePos = strpos($wizard, 'admin/assets/tocas.min.css');
+        self::assertNotFalse($scriptPos);
+        self::assertNotFalse($stylePos);
+        self::assertLessThan($stylePos, $scriptPos, 'theme init script must run before stylesheet to avoid FOUC');
+
+        self::assertStringNotContainsString('data-scheme', $wizard);
+        self::assertStringNotContainsString('theme-toggle.js', $wizard);
+    }
+
     public function testRenderAdminPostsTemplate(): void
     {
         $html = $this->view->renderAdmin('admin_posts', array_replace($this->baseData(), [

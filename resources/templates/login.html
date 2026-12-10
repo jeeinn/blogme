@@ -3,6 +3,21 @@
     <head>
         <meta charset="UTF-8" />
         <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+        <script>
+            (function () {
+                var root = document.documentElement;
+                try {
+                    var mode = localStorage.getItem('blogme.admin.colorScheme') || 'auto';
+                    if (['auto', 'light', 'dark'].indexOf(mode) === -1) { mode = 'auto'; }
+                    var dark = mode === 'dark' || (mode === 'auto' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+                    root.classList.remove('is-dark', 'is-light');
+                    root.classList.add(dark ? 'is-dark' : 'is-light');
+                } catch (e) {
+                    root.classList.remove('is-dark', 'is-light');
+                    root.classList.add('is-light');
+                }
+            })();
+        </script>
         <link rel="stylesheet" href="{=$ctx->URL->RelativeRoot}admin/assets/tocas.min.css" />
         <script src="{=$ctx->URL->RelativeRoot}admin/assets/tocas.min.js"></script>
         <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
