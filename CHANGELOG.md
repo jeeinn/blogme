@@ -9,6 +9,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.7.2] - 2026-12-10
+
+### Fixed
+
+- 后台登录页与安装向导页未跟随后台主题偏好，夜间访问时亮白刺眼：两页现继承同一套 auto/light/dark 本地偏好，且首屏在样式加载前应用主题，无闪烁。
+- 补充登录页与向导页主题初始化的模板渲染测试，防止同类页面再次漏改。
+
 ## [0.7.1] - 2026-12-04
 
 ### Added
@@ -25,5 +32,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - 深色模式下编辑区配色刺眼：接入 Milkdown Crepe 官方暗色主题变量，写作区与整体暗色外观一致。
 - 修复推送 tag 时 CI 自动创建 Release 因同名 Release 已存在而失败的问题。
 
-[Unreleased]: https://github.com/jeeinn/blogme/compare/v0.7.1...HEAD
+[Unreleased]: https://github.com/jeeinn/blogme/compare/v0.7.2...HEAD
+[0.7.2]: https://github.com/jeeinn/blogme/compare/v0.7.1...v0.7.2
 [0.7.1]: https://github.com/jeeinn/blogme/compare/v0.7.0...v0.7.1
